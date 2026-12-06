@@ -1,4 +1,4 @@
-"use strict";
+import { loadReplay } from "./player.js?v=2";
 
 const stages = {
   "stage-1": swissRounds(["24 Nov", "24 Nov", "25 Nov", "26 Nov", "27 Nov"]),
@@ -16,6 +16,8 @@ const playoffs = { url: "data/playoffs.json" };
 const stageButtons = [...document.querySelectorAll("[data-stage]")];
 const roundSelect = document.querySelector("#round");
 const roundDate = document.querySelector("#round-date");
+const broadcasts = document.querySelector("#broadcasts");
+const broadcastList = document.querySelector("#broadcast-list");
 const matchList = document.querySelector("#match-list");
 const matchStatus = document.querySelector("#match-status");
 const screen = document.querySelector("#screen");
@@ -26,7 +28,13 @@ let stage = "stage-1";
 let activeVideo;
 
 function swissRounds(dates) {
-  return dates.map((date, index) => ({ key: index, label: "Round " + (index + 1), date }));
+  const days = [...new Set(dates)];
+  return dates.map((date, index) => ({
+    key: index,
+    label: "Round " + (index + 1),
+    date,
+    day: days.indexOf(date) + 1
+  }));
 }
 
 function currentSource() {
@@ -69,6 +77,8 @@ function showMatches() {
   const round = stages[stage][roundSelect.selectedIndex];
   roundDate.textContent = round.date;
   matchList.replaceChildren();
+  broadcastList.replaceChildren();
+  broadcasts.hidden = true;
 
   const source = currentSource();
   if (!source.data) {
@@ -76,12 +86,35 @@ function showMatches() {
     return;
   }
 
-  const matches = stage === "playoffs" ? source.data[round.key] : source.data[stage][round.key];
+  const isPlayoffs = stage === "playoffs";
+  const matches = isPlayoffs ? source.data[round.key] : source.data[stage][round.key];
+  const streams = isPlayoffs ? source.data.broadcasts?.[round.key] : source.data.broadcasts?.[stage]?.[round.day];
+  const stageLabel = stageButtons.find(tab => tab.dataset.stage === stage).textContent;
+  if (streams?.length) {
+    broadcasts.hidden = false;
+    broadcastList.replaceChildren(...streams.map(stream => makeBroadcastButton(stream, stageLabel)));
+  }
   setStatus(matches.length ? "" : "Replays will appear here after PGL uploads them.");
-  matchList.replaceChildren(...matches.map(match => makeMatchRow(match, round)));
+  matchList.replaceChildren(...matches.map(match => makeMatchRow(match, round, streams ?? [], stageLabel)));
 }
 
-function makeMatchRow([home, away, video], round) {
+function broadcastLabel({ day, feed }) {
+  return feed ? "Day " + day + " · Stream " + feed : "Day " + day;
+}
+
+function makeBroadcastButton(stream, stageLabel) {
+  const button = document.createElement("button");
+  const label = broadcastLabel(stream);
+  const context = stageLabel + " · " + label;
+  const selection = { key: stream.video, video: stream.video, label: context, context: "Full broadcast" };
+  button.type = "button";
+  button.textContent = label;
+  if (selection.key === activeVideo) button.setAttribute("aria-current", "true");
+  button.addEventListener("click", () => playReplay(button, selection));
+  return button;
+}
+
+function makeMatchRow([home, away, video, broadcast], round, streams, stageLabel) {
   const item = document.createElement("li");
   const matchup = document.createElement("span");
   const versus = document.createElement("span");
@@ -108,33 +141,36 @@ function makeMatchRow([home, away, video], round) {
   icon.append(triangle);
   button.type = "button";
   button.append(icon, matchup);
+  const stream = streams.find(entry => entry.video === broadcast?.[0]);
+  const context = stream ? broadcastLabel(stream) : round.label;
+  const selection = {
+    key: video,
+    video: stream ? stream.video : video,
+    start: stream ? broadcast[1] : 0,
+    label: matchup.textContent,
+    context: [stageLabel, context, round.date].join(" · ")
+  };
   if (video === activeVideo) button.setAttribute("aria-current", "true");
-  button.addEventListener("click", () => playReplay(button, video, matchup.textContent, round));
+  button.addEventListener("click", () => playReplay(button, selection));
   item.append(button);
   return item;
 }
 
-function playReplay(button, video, label, round) {
-  if (video !== activeVideo) {
-    const player = document.createElement("iframe");
-    player.src = "https://www.youtube-nocookie.com/embed/" + video + "?autoplay=1&playsinline=1&rel=0";
-    player.title = label + " replay";
-    player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-    player.allowFullscreen = true;
-    player.referrerPolicy = "strict-origin-when-cross-origin";
-    screen.replaceChildren(player);
-    activeVideo = video;
-
-    matchList.querySelector("[aria-current]")?.removeAttribute("aria-current");
-    button.setAttribute("aria-current", "true");
-    const stageLabel = stageButtons.find(tab => tab.dataset.stage === stage).textContent;
-    playingTitle.textContent = label;
-    playingRound.textContent = [stageLabel, round.label, round.date].join(" · ");
-    playing.hidden = false;
-  }
-
+function playReplay(button, { key, video, start, label, context }) {
   if (matchMedia("(max-width: 800px)").matches) {
     screen.scrollIntoView({ block: "start" });
+  }
+
+  if (key !== activeVideo) {
+    loadReplay(video, label, start);
+    activeVideo = key;
+
+    matchList.querySelector("[aria-current]")?.removeAttribute("aria-current");
+    broadcastList.querySelector("[aria-current]")?.removeAttribute("aria-current");
+    button.setAttribute("aria-current", "true");
+    playingTitle.textContent = label;
+    playingRound.textContent = context;
+    playing.hidden = false;
   }
 }
 

@@ -19,7 +19,13 @@ foreach ($round in $rounds) {
         }
     }
 }
-if ($knownPairs.Count -eq 8) { return }
+$linkedBroadcasts = 0
+foreach ($round in $rounds) {
+    foreach ($match in $catalog.$round) {
+        if ($match.Count -gt 3 -and $match[3]) { $linkedBroadcasts++ }
+    }
+}
+if ($knownPairs.Count -eq 8 -and $linkedBroadcasts -eq 8) { return }
 
 $teams = @{}
 $quarterfinalSlots = @{}
@@ -88,7 +94,90 @@ foreach ($entry in $entries) {
     $added++
 }
 
-if ($added -eq 0) { return }
+function Get-Broadcast([string] $Video) {
+    $page = Invoke-WebRequest -Uri "https://www.youtube.com/watch?v=$Video" -UseBasicParsing -TimeoutSec 12
+    $payload = [regex]::Match($page.Content, '(?s)\bytInitialPlayerResponse\s*=\s*(\{.*?\});\s*</script>')
+    if (-not $payload.Success) { return }
+    $metadata = $payload.Groups[1].Value | ConvertFrom-Json
+    $details = $metadata.videoDetails
+    $live = $metadata.microformat.playerMicroformatRenderer.liveBroadcastDetails
+
+    if ($details.channelId -ne 'UC5jpxDZx4yoBo324pMQ91Ww' -or
+        $details.title -notmatch '\bPGL (?:CS2 )?Major Singapore 2026\b' -or
+        $metadata.playabilityStatus.status -ne 'OK' -or
+        $live.isLiveNow -ne $false -or -not $live.startTimestamp -or -not $live.endTimestamp) { return }
+
+    $first = [DateTimeOffset] $live.startTimestamp
+    $last = [DateTimeOffset] $live.endTimestamp
+    $length = [int] $details.lengthSeconds
+    if ($length -lt 3600 -or ($last - $first).TotalSeconds -gt $length + 240) { return }
+
+    [pscustomobject]@{ Video = $Video; Start = $first; Length = $length }
+}
+
+function Add-PlayoffBroadcasts {
+    $url = 'https://spectateesports.live/api/tournaments?mode=cs-feed'
+    $recent = Invoke-RestMethod -Uri $url -TimeoutSec 12
+    $archives = @{}
+    $count = 0
+    if (-not $catalog.broadcasts) {
+        $catalog | Add-Member -NotePropertyName broadcasts -NotePropertyValue ([pscustomobject]@{})
+    }
+
+    foreach ($game in $recent.games) {
+        if ($game.serieId -ne 11176 -or $game.position -ne 1 -or -not $game.startTime) { continue }
+        $played = [DateTimeOffset]::FromUnixTimeSeconds([long] $game.startTime)
+        $day = ($played.ToOffset($playoffStart.Offset).Date - $playoffStart.Date).Days + 1
+        if ($day -lt 1 -or $day -gt 4) { continue }
+
+        $gameHome = $teams[[string] $game.radiantTeam]
+        $gameAway = $teams[[string] $game.direTeam]
+        if (-not $gameHome -or -not $gameAway) { continue }
+        $pair = Get-PairKey $gameHome $gameAway
+
+        foreach ($round in $rounds) {
+            $rows = $catalog.$round
+            for ($index = 0; $index -lt $rows.Count; $index++) {
+                $match = $rows[$index]
+                if (-not $match[2] -or $match.Count -gt 3 -or (Get-PairKey $match[0] $match[1]) -ne $pair) { continue }
+
+                foreach ($entry in $game.allStreams) {
+                    if ($entry.source -ne 'youtube' -or $entry.language -ne 'en' -or
+                        $entry.raw_url -cnotmatch '\Ahttps://(?:www\.)?youtube\.com/watch\?v=(?<id>[A-Za-z0-9_-]{11})(?:&.*)?\z') { continue }
+                    $video = $Matches.id
+                    if (-not $archives.ContainsKey($video)) {
+                        try {
+                            $archives[$video] = Get-Broadcast $video
+                        } catch {
+                            $archives[$video] = $null
+                        }
+                    }
+
+                    $archive = $archives[$video]
+                    if (-not $archive) { continue }
+                    $offset = [int] [math]::Floor(($played - $archive.Start).TotalSeconds)
+                    if ($offset -lt 0 -or $offset -ge ($archive.Length - 900)) { continue }
+
+                    $rows[$index] = @($match[0], $match[1], $match[2], @($video, [math]::Max(0, $offset - 60)))
+                    $streams = @($catalog.broadcasts.$round | Where-Object { $_ -and $_.video -ne $video })
+                    $streams += [pscustomobject]@{ video = $video; day = $day }
+                    $catalog.broadcasts | Add-Member -NotePropertyName $round -NotePropertyValue @($streams | Sort-Object day) -Force
+                    $count++
+                    break
+                }
+            }
+        }
+    }
+    return $count
+}
+
+$addedBroadcasts = 0
+try {
+    $addedBroadcasts = Add-PlayoffBroadcasts
+} catch {
+    Write-Warning 'Playoff broadcast metadata is temporarily unavailable.'
+}
+if ($added -eq 0 -and $addedBroadcasts -eq 0) { return }
 
 $fullPath = (Resolve-Path -LiteralPath $CatalogPath).ProviderPath
 $temporary = Join-Path (Split-Path -LiteralPath $fullPath) ([System.IO.Path]::GetRandomFileName())
@@ -99,4 +188,4 @@ try {
 } finally {
     if (Test-Path -LiteralPath $temporary) { Remove-Item -LiteralPath $temporary }
 }
-Write-Output "Added $added Major playoff replays."
+Write-Output "Added $added Major playoff replays and $addedBroadcasts broadcast start points."

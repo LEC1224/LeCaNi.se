@@ -1,137 +1,158 @@
 {
   "stage-1": [
     [
-      ["HEROIC", "Imperial", "RDZVqR1EmT4"],
-      ["9z", "Lynn Vision", "UZFr8PSMvjk"],
-      ["Ninjas in Pyjamas", "M80", "_goOJ02CAuM"],
-      ["100 Thieves", "Chinggis Warriors", "PsrUzYqzcVk"],
-      ["Team Liquid", "GOSH", "1M0N_FZk1zo"],
-      ["PVISION", "DENDELE", "KJjF9OdrUHg"],
-      ["FaZe", "Wildcard", "5g-cMIdKdOM"],
-      ["Eternal Fire", "FlyQuest", "RduM9Yjydlg"]
+      ["HEROIC", "Imperial", "RDZVqR1EmT4", ["_7LJB5SAgrY", 2182]],
+      ["9z", "Lynn Vision", "UZFr8PSMvjk", ["r15_iNWob2A", 1706]],
+      ["Ninjas in Pyjamas", "M80", "_goOJ02CAuM", ["_7LJB5SAgrY", 5782]],
+      ["100 Thieves", "Chinggis Warriors", "PsrUzYqzcVk", ["r15_iNWob2A", 6806]],
+      ["Team Liquid", "GOSH", "1M0N_FZk1zo", ["_7LJB5SAgrY", 9982]],
+      ["PVISION", "DENDELE", "KJjF9OdrUHg", ["r15_iNWob2A", 10406]],
+      ["FaZe", "Wildcard", "5g-cMIdKdOM", ["_7LJB5SAgrY", 12982]],
+      ["Eternal Fire", "FlyQuest", "RduM9Yjydlg", ["r15_iNWob2A", 13406]]
     ],
     [
-      ["Ninjas in Pyjamas", "Lynn Vision", "wNIDbCmvoNI"],
-      ["HEROIC", "Chinggis Warriors", "eF8yk3TiwBo"],
-      ["9z", "M80", "XQuLTW9aBeM"],
-      ["100 Thieves", "Imperial", "0exAGjTwl3I"],
-      ["Eternal Fire", "DENDELE", "7DtJSohMhXU"],
-      ["PVISION", "FlyQuest", "ivYA0jhe36g"],
-      ["Team Liquid", "Wildcard", "aTrHsuiK_B4"],
-      ["FaZe", "GOSH", "sRwExqSXBUs"]
+      ["Ninjas in Pyjamas", "Lynn Vision", "wNIDbCmvoNI", ["_7LJB5SAgrY", 19282]],
+      ["HEROIC", "Chinggis Warriors", "eF8yk3TiwBo", ["r15_iNWob2A", 18806]],
+      ["9z", "M80", "XQuLTW9aBeM", ["r15_iNWob2A", 21806]],
+      ["100 Thieves", "Imperial", "0exAGjTwl3I", ["_7LJB5SAgrY", 23782]],
+      ["Eternal Fire", "DENDELE", "7DtJSohMhXU", ["r15_iNWob2A", 26306]],
+      ["PVISION", "FlyQuest", "ivYA0jhe36g", ["_7LJB5SAgrY", 27382]],
+      ["Team Liquid", "Wildcard", "aTrHsuiK_B4", ["r15_iNWob2A", 30506]],
+      ["FaZe", "GOSH", "sRwExqSXBUs", ["_7LJB5SAgrY", 31582]]
     ],
     [
-      ["HEROIC", "M80", "XWC3l6l1Agk"],
-      ["Eternal Fire", "100 Thieves", "Xw2AJ3mU2Q8"],
-      ["Wildcard", "Lynn Vision", "0-aHOjCVKc8"],
-      ["PVISION", "FaZe", "zz_1DdYXoL0"],
-      ["9z", "DENDELE", "MhUMnhXn55Q"],
-      ["Imperial", "FlyQuest", "yLF2UqLeMGI"],
-      ["GOSH", "Chinggis Warriors", "YpmvYFZnuGI"],
-      ["Ninjas in Pyjamas", "Team Liquid", "xXE-22NJDyQ"]
+      ["HEROIC", "M80", "XWC3l6l1Agk", ["Cfe3Vp39n2g", 1648]],
+      ["Eternal Fire", "100 Thieves", "Xw2AJ3mU2Q8", ["RaTTf_zsK1s", 1005]],
+      ["Wildcard", "Lynn Vision", "0-aHOjCVKc8", ["RaTTf_zsK1s", 4605]],
+      ["PVISION", "FaZe", "zz_1DdYXoL0", ["Cfe3Vp39n2g", 6148]],
+      ["9z", "DENDELE", "MhUMnhXn55Q", ["RaTTf_zsK1s", 8805]],
+      ["Imperial", "FlyQuest", "yLF2UqLeMGI", ["Cfe3Vp39n2g", 10648]],
+      ["GOSH", "Chinggis Warriors", "YpmvYFZnuGI", ["RaTTf_zsK1s", 16005]],
+      ["Ninjas in Pyjamas", "Team Liquid", "xXE-22NJDyQ", ["Cfe3Vp39n2g", 19648]]
     ],
     [
-      ["M80", "Eternal Fire", "8vfVDQjOWbs"],
-      ["HEROIC", "FaZe", "0C-EFwM7YEs"],
-      ["Lynn Vision", "PVISION", "M5-PVludFUw"],
-      ["100 Thieves", "9z", "FDDDQRmIauw"],
-      ["Imperial", "Team Liquid", "DdBe6iciD1g"],
-      ["Wildcard", "Chinggis Warriors", "BdqsHOUy_fo"]
+      ["M80", "Eternal Fire", "8vfVDQjOWbs", ["QShWdre4DV8", 2993]],
+      ["HEROIC", "FaZe", "0C-EFwM7YEs", ["GqUI1CqXc48", 2006]],
+      ["Lynn Vision", "PVISION", "M5-PVludFUw", ["QShWdre4DV8", 13793]],
+      ["100 Thieves", "9z", "FDDDQRmIauw", ["GqUI1CqXc48", 13406]],
+      ["Imperial", "Team Liquid", "DdBe6iciD1g", ["QShWdre4DV8", 22193]],
+      ["Wildcard", "Chinggis Warriors", "BdqsHOUy_fo", ["GqUI1CqXc48", 24206]]
     ],
     [
-      ["Lynn Vision", "HEROIC", "X1aL1O4i1kA"],
-      ["Imperial", "Wildcard", "1NrYLuoQ5Rc"],
-      ["M80", "100 Thieves", "EtYz0yez64c"]
+      ["Lynn Vision", "HEROIC", "X1aL1O4i1kA", ["JRQtOvSfPZ8", 2032]],
+      ["Imperial", "Wildcard", "1NrYLuoQ5Rc", ["JRQtOvSfPZ8", 11032]],
+      ["M80", "100 Thieves", "EtYz0yez64c", ["JRQtOvSfPZ8", 24232]]
     ]
   ],
   "stage-2": [
     [
-      ["FUT", "FlyQuest", "H6Hjs2MdwjM"],
-      ["The MongolZ", "Lynn Vision", "jpYIEwz3SGs"],
-      ["Astralis", "Imperial", "c78Mdl56xMY"],
-      ["Nemiga", "Ninjas in Pyjamas", "8mvX-sQ3xnk"],
-      ["G2", "Team Liquid", "oBgYeVetIcU"],
-      ["The One", "Eternal Fire", "u2Vq_OL5YnY"],
-      ["NAVI", "PVISION", "XFok7ZNv_7c"],
-      ["MIBR", "100 Thieves", "l0iElcaLMOI"]
+      ["FUT", "FlyQuest", "H6Hjs2MdwjM", ["FcPVVC-NUPw", 2936]],
+      ["The MongolZ", "Lynn Vision", "jpYIEwz3SGs", ["1OoZJoHCCyk", 1809]],
+      ["Astralis", "Imperial", "c78Mdl56xMY", ["FcPVVC-NUPw", 7136]],
+      ["Nemiga", "Ninjas in Pyjamas", "8mvX-sQ3xnk", ["1OoZJoHCCyk", 6009]],
+      ["G2", "Team Liquid", "oBgYeVetIcU", ["FcPVVC-NUPw", 11036]],
+      ["The One", "Eternal Fire", "u2Vq_OL5YnY", ["1OoZJoHCCyk", 9909]],
+      ["NAVI", "PVISION", "XFok7ZNv_7c", ["FcPVVC-NUPw", 14636]],
+      ["MIBR", "100 Thieves", "l0iElcaLMOI", ["1OoZJoHCCyk", 14109]]
     ],
     [
-      ["G2", "Ninjas in Pyjamas", "bl8XGDYQITc"],
-      ["Nemiga", "Lynn Vision", "pXOxEWc2__I"],
-      ["Team Liquid", "Eternal Fire", "Y7bfhaRmmlU"],
-      ["The One", "The MongolZ", "XgdsUyM5L84"],
-      ["FUT", "100 Thieves", "RSx4c69yJNI"],
-      ["MIBR", "Imperial", "u_zZWV4ekqE"],
-      ["NAVI", "Astralis", "ov4x3HW80S4"],
-      ["FlyQuest", "PVISION", "_dMrxZUwX5s"]
+      ["G2", "Ninjas in Pyjamas", "bl8XGDYQITc", ["FcPVVC-NUPw", 22136]],
+      ["Nemiga", "Lynn Vision", "pXOxEWc2__I", ["1OoZJoHCCyk", 21009]],
+      ["Team Liquid", "Eternal Fire", "Y7bfhaRmmlU", ["1OoZJoHCCyk", 24009]],
+      ["The One", "The MongolZ", "XgdsUyM5L84", ["FcPVVC-NUPw", 26336]],
+      ["FUT", "100 Thieves", "RSx4c69yJNI", ["FcPVVC-NUPw", 30536]],
+      ["MIBR", "Imperial", "u_zZWV4ekqE", ["1OoZJoHCCyk", 30609]],
+      ["NAVI", "Astralis", "ov4x3HW80S4", ["FcPVVC-NUPw", 34436]],
+      ["FlyQuest", "PVISION", "_dMrxZUwX5s", ["1OoZJoHCCyk", 36009]]
     ],
     [
-      ["100 Thieves", "Nemiga", "REvABUlDh_Y"],
-      ["Ninjas in Pyjamas", "MIBR", "7uWzgF6oQTQ"],
-      ["NAVI", "Team Liquid", "rIaD4A3jl4g"],
-      ["The MongolZ", "FlyQuest", "t3J17t7Mnbc"],
-      ["G2", "The One", "yr-HVK0JJ1I"],
-      ["Eternal Fire", "Lynn Vision", "2D-A4vwhSzU"],
-      ["Imperial", "PVISION", "OfDHJbUJMko"],
-      ["FUT", "Astralis", "k9-p7uC0iPk"]
+      ["100 Thieves", "Nemiga", "REvABUlDh_Y", ["pa1nfU10iiQ", 2249]],
+      ["Ninjas in Pyjamas", "MIBR", "7uWzgF6oQTQ", ["x_eetfm4gFI", 2280]],
+      ["NAVI", "Team Liquid", "rIaD4A3jl4g", ["pa1nfU10iiQ", 6749]],
+      ["The MongolZ", "FlyQuest", "t3J17t7Mnbc", ["x_eetfm4gFI", 6480]],
+      ["G2", "The One", "yr-HVK0JJ1I", ["pa1nfU10iiQ", 9449]],
+      ["Eternal Fire", "Lynn Vision", "2D-A4vwhSzU", ["x_eetfm4gFI", 10680]],
+      ["Imperial", "PVISION", "OfDHJbUJMko", ["x_eetfm4gFI", 16980]],
+      ["FUT", "Astralis", "k9-p7uC0iPk", ["pa1nfU10iiQ", 18149]]
     ],
     [
-      ["The One", "Nemiga", "KSeutqlUcBg"],
-      ["Team Liquid", "MIBR", "q5WtBsroqNM"],
-      ["FlyQuest", "Eternal Fire", "qYvea0kmgLc"],
-      ["Astralis", "The MongolZ", "I60qBEscz58"],
-      ["100 Thieves", "PVISION", "U7QVVFXgBdk"],
-      ["Ninjas in Pyjamas", "NAVI", "YimKXhjE71w"]
+      ["The One", "Nemiga", "KSeutqlUcBg", ["kS7H3OQ2p-c", 2131]],
+      ["Team Liquid", "MIBR", "q5WtBsroqNM", ["wuavaDRo-8E", 1559]],
+      ["FlyQuest", "Eternal Fire", "qYvea0kmgLc", ["wuavaDRo-8E", 9959]],
+      ["Astralis", "The MongolZ", "I60qBEscz58", ["kS7H3OQ2p-c", 13831]],
+      ["100 Thieves", "PVISION", "U7QVVFXgBdk", ["wuavaDRo-8E", 22259]],
+      ["Ninjas in Pyjamas", "NAVI", "YimKXhjE71w", ["kS7H3OQ2p-c", 25831]]
     ],
     [
-      ["Nemiga", "MIBR", "AR3TL6LOOdw"],
-      ["100 Thieves", "FlyQuest", "WJ5b38J6v_8"],
-      ["The MongolZ", "NAVI", "ePA3SH-21Bw"]
+      ["Nemiga", "MIBR", "AR3TL6LOOdw", ["OYaWhxdU4U8", 2550]],
+      ["100 Thieves", "FlyQuest", "WJ5b38J6v_8", ["OYaWhxdU4U8", 11250]],
+      ["The MongolZ", "NAVI", "ePA3SH-21Bw", ["OYaWhxdU4U8", 22050]]
     ]
   ],
   "stage-3": [
     [
-      ["Falcons", "100 Thieves", "Vlt852e_4mY"],
-      ["BB Team", "Nemiga", "YIhCU2c0m9E"],
-      ["MOUZ", "FUT", "BeXTSjCgI-w"],
-      ["Spirit", "Astralis", "Qar3Sbib7wo"],
-      ["Legacy", "NAVI", "66OwTDRt1lY"],
-      ["Vitality", "G2", "O188JNDpbu8"],
-      ["Aurora", "The One", "bS_4DuVBupw"],
-      ["FURIA", "Ninjas in Pyjamas", "YdLDHh60imE"]
+      ["Falcons", "100 Thieves", "Vlt852e_4mY", ["wsOLGm305Dk", 2508]],
+      ["BB Team", "Nemiga", "YIhCU2c0m9E", ["Vz0HzIrMyfA", 2353]],
+      ["MOUZ", "FUT", "BeXTSjCgI-w", ["Vz0HzIrMyfA", 14053]],
+      ["Spirit", "Astralis", "Qar3Sbib7wo", ["wsOLGm305Dk", 14508]],
+      ["Legacy", "NAVI", "66OwTDRt1lY", ["Vz0HzIrMyfA", 22153]],
+      ["Vitality", "G2", "O188JNDpbu8", ["wsOLGm305Dk", 22308]],
+      ["Aurora", "The One", "bS_4DuVBupw", ["Vz0HzIrMyfA", 29953]],
+      ["FURIA", "Ninjas in Pyjamas", "YdLDHh60imE", ["wsOLGm305Dk", 34908]]
     ],
     [
-      ["Spirit", "Nemiga", "z8BEyvg5BLs"],
-      ["MOUZ", "100 Thieves", "nGo5kLRtGQQ"],
-      ["FUT", "G2", "vaT97miDH2U"],
-      ["BB Team", "Legacy", "BeL7_S7sqTo"],
-      ["Falcons", "The One", "HTtZDzChYAY"],
-      ["Vitality", "Astralis", "fJ1m4XA_IIU"],
-      ["FURIA", "NAVI", "1hQT01zY6GQ"],
+      ["Spirit", "Nemiga", "z8BEyvg5BLs", ["xYCEktyTuPo", 2337]],
+      ["MOUZ", "100 Thieves", "nGo5kLRtGQQ", ["iuay8vVYwzg", 2308]],
+      ["FUT", "G2", "vaT97miDH2U", ["xYCEktyTuPo", 11337]],
+      ["BB Team", "Legacy", "BeL7_S7sqTo", ["iuay8vVYwzg", 14008]],
+      ["Falcons", "The One", "HTtZDzChYAY", ["xYCEktyTuPo", 18537]],
+      ["Vitality", "Astralis", "fJ1m4XA_IIU", ["iuay8vVYwzg", 26608]],
+      ["FURIA", "NAVI", "1hQT01zY6GQ", ["xYCEktyTuPo", 29337]],
       ["Aurora", "Ninjas in Pyjamas", "r-IdHwUeghI"]
     ],
     [
-      ["MOUZ", "Nemiga", "fgC8F_L92d4"],
-      ["G2", "Legacy", "hmk1GEhSNFY"],
-      ["NAVI", "Vitality", "m8aKgqS5XlI"],
-      ["Falcons", "Ninjas in Pyjamas", "RsQbgjqqQoM"],
-      ["Astralis", "BB Team", "zRish2PpbO8"],
-      ["FUT", "Spirit", "6EviZkVqT4Y"],
-      ["Aurora", "100 Thieves", "AsTFu71uOeo"],
+      ["MOUZ", "Nemiga", "fgC8F_L92d4", ["CQk4I9M1Fiw", 2059]],
+      ["G2", "Legacy", "hmk1GEhSNFY", ["CSYGccNRfPw", 1480]],
+      ["NAVI", "Vitality", "m8aKgqS5XlI", ["CQk4I9M1Fiw", 13459]],
+      ["Falcons", "Ninjas in Pyjamas", "RsQbgjqqQoM", ["CSYGccNRfPw", 14980]],
+      ["Astralis", "BB Team", "zRish2PpbO8", ["CSYGccNRfPw", 23380]],
+      ["FUT", "Spirit", "6EviZkVqT4Y", ["CQk4I9M1Fiw", 27559]],
+      ["Aurora", "100 Thieves", "AsTFu71uOeo", ["CSYGccNRfPw", 33880]],
       ["FURIA", "The One", "7FpxyX0-UFU"]
     ],
     [
-      ["Ninjas in Pyjamas", "Vitality", "M84sGvy1gnM"],
-      ["Nemiga", "Legacy", "aCJ1KevCzLQ"],
-      ["The One", "MOUZ", "NmorC5I298c"],
-      ["NAVI", "BB Team", "ZcSPVCXDp3c"],
-      ["Aurora", "Falcons", "BVeds44TGzI"],
-      ["G2", "Spirit", "EOPK_JTDNPg"]
+      ["Ninjas in Pyjamas", "Vitality", "M84sGvy1gnM", ["xEcPhBHUSAM", 2509]],
+      ["Nemiga", "Legacy", "aCJ1KevCzLQ", ["x1WY7pld6QA", 2061]],
+      ["The One", "MOUZ", "NmorC5I298c", ["xEcPhBHUSAM", 9770]],
+      ["NAVI", "BB Team", "ZcSPVCXDp3c", ["x1WY7pld6QA", 10583]],
+      ["Aurora", "Falcons", "BVeds44TGzI", ["x1WY7pld6QA", 19513]],
+      ["G2", "Spirit", "EOPK_JTDNPg", ["xEcPhBHUSAM", 21930]]
     ],
     [
-      ["Ninjas in Pyjamas", "Legacy", "6bWCEfKxYvA"],
-      ["NAVI", "Aurora", "o2JcrB9GrlE"],
-      ["MOUZ", "Spirit", "cCP74Fpo9Qg"]
+      ["Ninjas in Pyjamas", "Legacy", "6bWCEfKxYvA", ["Rca6vZG6coc", 2174]],
+      ["NAVI", "Aurora", "o2JcrB9GrlE", ["Rca6vZG6coc", 16594]],
+      ["MOUZ", "Spirit", "cCP74Fpo9Qg", ["Rca6vZG6coc", 25080]]
     ]
-  ]
+  ],
+  "broadcasts": {
+    "stage-1": {
+      "1": [{"video": "_7LJB5SAgrY", "day": 1, "feed": "A"}, {"video": "r15_iNWob2A", "day": 1, "feed": "B"}],
+      "2": [{"video": "Cfe3Vp39n2g", "day": 2, "feed": "A"}, {"video": "RaTTf_zsK1s", "day": 2, "feed": "B"}],
+      "3": [{"video": "QShWdre4DV8", "day": 3, "feed": "A"}, {"video": "GqUI1CqXc48", "day": 3, "feed": "B"}],
+      "4": [{"video": "JRQtOvSfPZ8", "day": 4}]
+    },
+    "stage-2": {
+      "1": [{"video": "FcPVVC-NUPw", "day": 1, "feed": "A"}, {"video": "1OoZJoHCCyk", "day": 1, "feed": "B"}],
+      "2": [{"video": "pa1nfU10iiQ", "day": 2, "feed": "A"}, {"video": "x_eetfm4gFI", "day": 2, "feed": "B"}],
+      "3": [{"video": "kS7H3OQ2p-c", "day": 3, "feed": "A"}, {"video": "wuavaDRo-8E", "day": 3, "feed": "B"}],
+      "4": [{"video": "OYaWhxdU4U8", "day": 4, "feed": "A"}]
+    },
+    "stage-3": {
+      "1": [{"video": "wsOLGm305Dk", "day": 1, "feed": "A"}, {"video": "Vz0HzIrMyfA", "day": 1, "feed": "B"}],
+      "2": [{"video": "xYCEktyTuPo", "day": 2, "feed": "A"}, {"video": "iuay8vVYwzg", "day": 2, "feed": "B"}],
+      "3": [{"video": "CQk4I9M1Fiw", "day": 3, "feed": "A"}, {"video": "CSYGccNRfPw", "day": 3, "feed": "B"}],
+      "4": [{"video": "xEcPhBHUSAM", "day": 4, "feed": "A"}, {"video": "x1WY7pld6QA", "day": 4, "feed": "B"}],
+      "5": [{"video": "Rca6vZG6coc", "day": 5}]
+    }
+  }
 }

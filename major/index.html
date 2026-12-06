@@ -7,8 +7,8 @@
   <meta name="description" content="Watch full match replays from PGL Major Singapore 2026. Browse by stage and round without scores or thumbnails in the match list.">
   <title>PGL Major Singapore 2026 Replays</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css">
-  <script src="replays.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="replays.js?v=2" type="module"></script>
 </head>
 <body>
   <main class="shell">
@@ -22,10 +22,24 @@
 
     <div class="layout">
       <section class="player" aria-label="Replay player">
-        <div class="screen" id="screen">
-          <div class="player-empty">
-            <span class="play-icon" aria-hidden="true"></span>
-            <p>Select a match to watch</p>
+        <div class="viewer" id="viewer">
+          <div class="screen" id="screen">
+            <div class="player-empty">
+              <span class="play-icon" aria-hidden="true"></span>
+              <p>Select a match to watch</p>
+            </div>
+          </div>
+          <div class="playback" id="playback" role="group" aria-label="Playback controls" hidden>
+            <div class="playback-actions">
+              <button id="play-pause" type="button" disabled>Play</button>
+              <button id="rewind" type="button" aria-label="Back 30 seconds" disabled>−30 s</button>
+              <button id="forward" type="button" aria-label="Forward 30 seconds" disabled>+30 s</button>
+              <button id="sound" type="button" disabled>Mute</button>
+              <button id="fullscreen" type="button" hidden>Full screen</button>
+            </div>
+            <p id="playback-status" role="status" hidden></p>
+            <button id="native-controls" type="button" hidden>Use YouTube controls</button>
+            <a id="open-youtube" target="_blank" rel="noopener" hidden>Open in YouTube</a>
           </div>
         </div>
         <div class="playing" id="playing" hidden aria-live="polite">
@@ -46,6 +60,10 @@
           <div class="round-control">
             <select id="round" aria-label="Round"></select>
             <span id="round-date"></span>
+          </div>
+          <div class="broadcasts" id="broadcasts" hidden>
+            <h3 id="broadcasts-title">Full broadcasts</h3>
+            <div id="broadcast-list" role="group" aria-labelledby="broadcasts-title"></div>
           </div>
         </div>
         <p class="match-status" id="match-status" role="status" hidden></p>
