@@ -11,6 +11,7 @@ const quality = document.querySelector("#quality");
 const sound = document.querySelector("#sound");
 const volumeDown = document.querySelector("#volume-down");
 const volumeUp = document.querySelector("#volume-up");
+const captions = document.querySelector("#captions");
 const fullscreen = document.querySelector("#fullscreen");
 const status = document.querySelector("#playback-status");
 const nativeControls = document.querySelector("#native-controls");
@@ -19,10 +20,12 @@ let apiPromise;
 let current;
 let scrubbing = false;
 
-export function loadReplay(video, label, start = 0, { simple = true, autoplay = true, volume, muted } = {}) {
+export function loadReplay(video, label, start = 0, {
+  simple = true, autoplay = true, volume, muted, captionsEnabled = false
+} = {}) {
   disposePlayer();
-  const frame = makeFrame(video, label, { simple, start, autoplay });
-  const replay = { video, label, start, volume, muted };
+  const frame = makeFrame(video, label, { simple, start, autoplay, captionsEnabled });
+  const replay = { video, label, start, volume, muted, captionsEnabled };
   current = replay;
   playback.hidden = false;
   quality.value = simple ? "auto" : "youtube";
@@ -31,6 +34,7 @@ export function loadReplay(video, label, start = 0, { simple = true, autoplay = 
   setPlayIcon(false);
   sound.setAttribute("aria-pressed", "false");
   sound.setAttribute("aria-label", "Mute");
+  captions.setAttribute("aria-pressed", String(captionsEnabled));
   setStatus("Loading playback controls…");
   screen.replaceChildren(frame);
 
@@ -40,6 +44,7 @@ export function loadReplay(video, label, start = 0, { simple = true, autoplay = 
     replay.player = new YT.Player(frame, {
       events: {
         onReady: () => playerReady(replay),
+        onApiChange: () => initializeCaptions(replay),
         onError: () => playbackError(replay),
         onStateChange: () => {
           if (replay === current && replay.ready) updateControls(replay.player);
@@ -49,7 +54,7 @@ export function loadReplay(video, label, start = 0, { simple = true, autoplay = 
   }).catch(() => showControlsUnavailable(replay));
 }
 
-function makeFrame(video, label, { simple, start = 0, autoplay = true }) {
+function makeFrame(video, label, { simple, start = 0, autoplay = true, captionsEnabled = false }) {
   const frame = document.createElement("iframe");
   const bounds = screen.getBoundingClientRect();
   const visibleHeight = Math.min(innerHeight, bounds.bottom) - Math.max(0, bounds.top);
@@ -58,9 +63,11 @@ function makeFrame(video, label, { simple, start = 0, autoplay = true }) {
     playsinline: "1",
     rel: "0",
     controls: simple ? "0" : "1",
+    cc_lang_pref: "en",
     enablejsapi: "1",
     origin: location.origin
   });
+  if (captionsEnabled) params.set("cc_load_policy", "1");
   if (start > 0) params.set("start", Math.floor(start));
   frame.src = "https://www.youtube-nocookie.com/embed/" + video + "?" + params;
   frame.title = label + " replay";
@@ -113,6 +120,7 @@ function playerReady(replay) {
   if (Number.isFinite(replay.volume)) replay.player.setVolume(replay.volume);
   if (replay.muted) replay.player.mute();
   if (replay.muted === false) replay.player.unMute();
+  initializeCaptions(replay);
   setStatus("");
   updateControls(replay.player);
   replay.interval = window.setInterval(() => updateControls(replay.player), 500);
@@ -167,7 +175,7 @@ function updateControls(player) {
 }
 
 function setControlsDisabled() {
-  for (const control of [playPause, sound, volumeDown, volumeUp, quality, timelineToggle, ...jumps]) {
+  for (const control of [playPause, sound, volumeDown, volumeUp, captions, quality, timelineToggle, ...jumps]) {
     control.disabled = true;
   }
 }
@@ -242,14 +250,34 @@ function adjustVolume(step) {
 volumeDown.addEventListener("click", () => adjustVolume(-10));
 volumeUp.addEventListener("click", () => adjustVolume(10));
 
+function initializeCaptions(replay) {
+  if (replay !== current || !replay.ready) return;
+  captions.disabled = !replay.player.getOptions?.("captions")?.includes("track");
+  if (captions.disabled || replay.captionsInitialized) return;
+  replay.captionsInitialized = true;
+  setCaptions(replay, replay.captionsEnabled);
+}
+
+function setCaptions(replay, enabled) {
+  const player = replay.player;
+  const track = player.getOption("captions", "track");
+  if (track?.languageCode) replay.captionTrack = track;
+  player.setOption("captions", "track", enabled ? replay.captionTrack ?? { languageCode: "en" } : {});
+  replay.captionsEnabled = enabled;
+  captions.setAttribute("aria-pressed", String(enabled));
+}
+
+captions.addEventListener("click", () => setCaptions(current, !current.captionsEnabled));
+
 quality.addEventListener("change", () => {
-  const { video, label, player, start } = current;
+  const { video, label, player, start, captionsEnabled } = current;
   const position = player.getDuration() > 0 ? player.getCurrentTime() : start;
   loadReplay(video, label, position, {
     simple: quality.value === "auto",
     autoplay: isPlaying(player),
     volume: player.getVolume(),
-    muted: player.isMuted()
+    muted: player.isMuted(),
+    captionsEnabled
   });
 });
 
