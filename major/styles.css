@@ -252,6 +252,8 @@ h1 {
 }
 
 .stages button {
+  position: relative;
+  touch-action: manipulation;
   min-height: 2.4rem;
   padding-inline: 0.25rem;
   border: 0;
@@ -262,7 +264,34 @@ h1 {
   font-weight: 620;
 }
 
-.stages button:hover { color: var(--text); }
+.stages button::after {
+  content: "SPOILERS!";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  visibility: hidden;
+  color: #d9989c;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.stages button[data-spoiler-warning] span { opacity: 0; }
+.stages button[data-spoiler-warning]::after { visibility: visible; }
+
+@media (hover: hover) {
+  .stages button[aria-pressed="false"]:hover span { opacity: 0; }
+  .stages button[aria-pressed="false"]:hover::after { visibility: visible; }
+}
+
+#stage-warning {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 .stages button[aria-pressed="true"] {
   background: #3d2c28;

@@ -73,11 +73,12 @@
         <div class="match-controls">
           <h2 id="matches-title">Matches</h2>
           <div class="stages" role="group" aria-label="Tournament stage">
-            <button type="button" data-stage="stage-1" aria-pressed="true">Stage 1</button>
-            <button type="button" data-stage="stage-2" aria-pressed="false">Stage 2</button>
-            <button type="button" data-stage="stage-3" aria-pressed="false">Stage 3</button>
-            <button type="button" data-stage="playoffs" aria-pressed="false">Playoffs</button>
+            <button type="button" data-stage="stage-1" aria-pressed="true" aria-labelledby="stage-1-name"><span id="stage-1-name">Stage 1</span></button>
+            <button type="button" data-stage="stage-2" aria-pressed="false" aria-labelledby="stage-2-name"><span id="stage-2-name">Stage 2</span></button>
+            <button type="button" data-stage="stage-3" aria-pressed="false" aria-labelledby="stage-3-name"><span id="stage-3-name">Stage 3</span></button>
+            <button type="button" data-stage="playoffs" aria-pressed="false" aria-labelledby="playoffs-name"><span id="playoffs-name">Playoffs</span></button>
           </div>
+          <span id="stage-warning" role="status"></span>
           <div class="round-control">
             <select id="round" aria-label="Round"></select>
             <span id="round-date"></span>

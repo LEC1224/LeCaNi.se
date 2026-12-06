@@ -14,6 +14,7 @@ const stages = {
 const swiss = { url: "matches.json" };
 const playoffs = { url: "data/playoffs.json" };
 const stageButtons = [...document.querySelectorAll("[data-stage]")];
+const stageWarning = document.querySelector("#stage-warning");
 const roundSelect = document.querySelector("#round");
 const roundDate = document.querySelector("#round-date");
 const broadcasts = document.querySelector("#broadcasts");
@@ -26,6 +27,7 @@ const playingTitle = document.querySelector("#playing-title");
 const playingRound = document.querySelector("#playing-round");
 let stage = "stage-1";
 let activeVideo;
+let pendingStage;
 
 function swissRounds(dates) {
   const days = [...new Set(dates)];
@@ -174,10 +176,38 @@ function playReplay(button, { key, video, start, label, context }) {
   }
 }
 
+function clearStageWarning() {
+  if (!pendingStage) return;
+  pendingStage.removeAttribute("data-spoiler-warning");
+  pendingStage = undefined;
+  stageWarning.textContent = "";
+}
+
 for (const button of stageButtons) {
-  button.addEventListener("click", () => {
-    if (button.dataset.stage !== stage) changeStage(button.dataset.stage);
+  button.addEventListener("click", event => {
+    if (button.dataset.stage === stage) {
+      clearStageWarning();
+      return;
+    }
+
+    const tap = event.pointerType === "touch" || event.pointerType === "pen" ||
+      (event.detail > 0 && matchMedia("(hover: none)").matches);
+    if (tap && pendingStage !== button) {
+      clearStageWarning();
+      pendingStage = button;
+      button.setAttribute("data-spoiler-warning", "");
+      stageWarning.textContent = "Spoilers. Tap " + button.textContent + " again to show its matches.";
+      return;
+    }
+    clearStageWarning();
+    changeStage(button.dataset.stage);
   });
 }
+document.addEventListener("pointerdown", event => {
+  if (pendingStage && !pendingStage.contains(event.target)) clearStageWarning();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") clearStageWarning();
+});
 roundSelect.addEventListener("change", showMatches);
 changeStage(stage);
