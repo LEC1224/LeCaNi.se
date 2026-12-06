@@ -13,12 +13,14 @@ const volumeDown = document.querySelector("#volume-down");
 const volumeUp = document.querySelector("#volume-up");
 const captions = document.querySelector("#captions");
 const fullscreen = document.querySelector("#fullscreen");
+const revealControls = document.querySelector("#reveal-controls");
 const status = document.querySelector("#playback-status");
 const nativeControls = document.querySelector("#native-controls");
 const openYouTube = document.querySelector("#open-youtube");
 let apiPromise;
 let current;
 let scrubbing = false;
+let controlsHideTimer;
 
 export function loadReplay(video, label, start = 0, {
   simple = true, autoplay = true, volume, muted, captionsEnabled = false
@@ -47,7 +49,10 @@ export function loadReplay(video, label, start = 0, {
         onApiChange: () => initializeCaptions(replay),
         onError: () => playbackError(replay),
         onStateChange: () => {
-          if (replay === current && replay.ready) updateControls(replay.player);
+          if (replay !== current || !replay.ready) return;
+          updateControls(replay.player);
+          if (isPlaying(replay.player)) scheduleControlsHide();
+          else showPlaybackControls();
         }
       }
     });
@@ -123,6 +128,7 @@ function playerReady(replay) {
   initializeCaptions(replay);
   setStatus("");
   updateControls(replay.player);
+  scheduleControlsHide();
   replay.interval = window.setInterval(() => updateControls(replay.player), 500);
 }
 
@@ -149,6 +155,7 @@ function setStatus(message) {
   status.textContent = message;
   status.hidden = !message;
   nativeControls.hidden = openYouTube.hidden = true;
+  if (message) showPlaybackControls();
 }
 
 function isPlaying(player) {
@@ -216,6 +223,7 @@ seek.addEventListener("input", () => {
 seek.addEventListener("change", () => {
   if (current?.ready && !timeline.hidden) current.player.seekTo(Number(seek.value), true);
   scrubbing = false;
+  scheduleControlsHide();
 });
 seek.addEventListener("blur", () => { scrubbing = false; });
 seek.addEventListener("pointercancel", () => { scrubbing = false; });
@@ -281,6 +289,40 @@ quality.addEventListener("change", () => {
   });
 });
 
+function canHideControls() {
+  return document.fullscreenElement === viewer && current?.ready && isPlaying(current.player) &&
+    status.hidden && !scrubbing && !playback.querySelector(":focus-visible") &&
+    !playback.matches(":active");
+}
+
+function scheduleControlsHide() {
+  window.clearTimeout(controlsHideTimer);
+  if (!canHideControls() || viewer.classList.contains("controls-hidden")) return;
+  controlsHideTimer = window.setTimeout(() => {
+    if (canHideControls()) viewer.classList.add("controls-hidden");
+  }, 2500);
+}
+
+function showPlaybackControls() {
+  viewer.classList.remove("controls-hidden");
+  scheduleControlsHide();
+}
+
+// Keep the reveal target outside the iframe so it can receive pointer events.
+revealControls.addEventListener("pointermove", event => {
+  if (event.pointerType === "mouse") showPlaybackControls();
+});
+revealControls.addEventListener("click", event => {
+  showPlaybackControls();
+  if (event.detail === 0) playPause.focus();
+});
+for (const event of ["pointermove", "pointerdown", "pointerup", "focusin", "focusout"]) {
+  playback.addEventListener(event, scheduleControlsHide);
+}
+document.addEventListener("keydown", () => {
+  if (document.fullscreenElement === viewer && document.activeElement !== revealControls) showPlaybackControls();
+});
+
 fullscreen.hidden = !document.fullscreenEnabled;
 fullscreen.addEventListener("click", async () => {
   try {
@@ -292,6 +334,7 @@ fullscreen.addEventListener("click", async () => {
 });
 document.addEventListener("fullscreenchange", () => {
   fullscreen.setAttribute("aria-label", document.fullscreenElement === viewer ? "Exit full screen" : "Full screen");
+  showPlaybackControls();
 });
 
 nativeControls.addEventListener("click", () => {

@@ -207,6 +207,31 @@ h1 {
   border-radius: 0;
 }
 
+.reveal-controls, .viewer:fullscreen.controls-hidden .playback { display: none; }
+
+.viewer:fullscreen.controls-hidden .reveal-controls {
+  display: grid;
+  place-items: center;
+  min-height: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: #090b10;
+  color: var(--muted);
+}
+
+.reveal-controls:focus-visible { outline-offset: -2px; }
+
+@media (hover: none) {
+  .viewer:fullscreen.controls-hidden .reveal-controls { min-height: 1.75rem; }
+  .reveal-controls::after {
+    content: "";
+    width: 1.8rem;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+  }
+}
+
 .player-empty {
   display: grid;
   justify-items: center;

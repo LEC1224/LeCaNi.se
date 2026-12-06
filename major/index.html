@@ -7,8 +7,8 @@
   <meta name="description" content="Watch full match replays from PGL Major Singapore 2026. Browse by stage and round without scores or thumbnails in the match list.">
   <title>PGL Major Singapore 2026 Replays</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script src="replays.js?v=3" type="module"></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="replays.js?v=4" type="module"></script>
 </head>
 <body>
   <main class="shell">
@@ -63,6 +63,7 @@
             <button id="native-controls" type="button" hidden>Use YouTube controls</button>
             <a id="open-youtube" target="_blank" rel="noopener" hidden>Open in YouTube</a>
           </div>
+          <button class="reveal-controls" id="reveal-controls" type="button" aria-label="Show playback controls" aria-controls="playback"></button>
         </div>
         <div class="playing" id="playing" hidden aria-live="polite">
           <h2 id="playing-title"></h2>
