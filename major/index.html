@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101218">
+  <meta name="description" content="Watch full match replays from PGL Major Singapore 2026. Browse by stage and round without scores or thumbnails in the match list.">
+  <title>PGL Major Singapore 2026 Replays</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="replays.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="event">
+      <div class="event-mark" aria-hidden="true"><span class="play-icon"></span></div>
+      <div>
+        <h1>PGL Major Singapore 2026</h1>
+        <p>CS2 replays <span aria-hidden="true">·</span> 24 Nov – 13 Dec</p>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="player" aria-label="Replay player">
+        <div class="screen" id="screen">
+          <div class="player-empty">
+            <span class="play-icon" aria-hidden="true"></span>
+            <p>Select a match to watch</p>
+          </div>
+        </div>
+        <div class="playing" id="playing" hidden aria-live="polite">
+          <h2 id="playing-title"></h2>
+          <p id="playing-round"></p>
+        </div>
+      </section>
+
+      <section class="matches" aria-labelledby="matches-title">
+        <div class="match-controls">
+          <h2 id="matches-title">Matches</h2>
+          <div class="stages" role="group" aria-label="Tournament stage">
+            <button type="button" data-stage="stage-1" aria-pressed="true">Stage 1</button>
+            <button type="button" data-stage="stage-2" aria-pressed="false">Stage 2</button>
+            <button type="button" data-stage="stage-3" aria-pressed="false">Stage 3</button>
+            <button type="button" data-stage="playoffs" aria-pressed="false">Playoffs</button>
+          </div>
+          <div class="round-control">
+            <select id="round" aria-label="Round"></select>
+            <span id="round-date"></span>
+          </div>
+        </div>
+        <p class="match-status" id="match-status" role="status" hidden></p>
+        <ul class="match-list" id="match-list"></ul>
+        <noscript><p class="match-status">Enable JavaScript to choose a replay.</p></noscript>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
