@@ -7,8 +7,8 @@
   <meta name="description" content="Watch full match replays from PGL Major Singapore 2026. Browse by stage and round without scores or thumbnails in the match list.">
   <title>PGL Major Singapore 2026 Replays</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script src="replays.js?v=2" type="module"></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="replays.js?v=3" type="module"></script>
 </head>
 <body>
   <main class="shell">
@@ -31,11 +31,32 @@
           </div>
           <div class="playback" id="playback" role="group" aria-label="Playback controls" hidden>
             <div class="playback-actions">
-              <button id="play-pause" type="button" disabled>Play</button>
-              <button id="rewind" type="button" aria-label="Back 30 seconds" disabled>−30 s</button>
-              <button id="forward" type="button" aria-label="Forward 30 seconds" disabled>+30 s</button>
-              <button id="sound" type="button" disabled>Mute</button>
-              <button id="fullscreen" type="button" hidden>Full screen</button>
+              <div class="transport">
+                <button type="button" data-jump="-300" aria-label="Back 5 minutes" disabled>−5m</button>
+                <button type="button" data-jump="-30" aria-label="Back 30 seconds" disabled>−30s</button>
+                <button type="button" data-jump="-10" aria-label="Back 10 seconds" disabled>−10s</button>
+                <button id="play-pause" type="button" aria-label="Play" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-symbol" d="m8 5 12 7-12 7Z"/><path class="pause-symbol" d="M9 5v14m6-14v14"/></svg>
+                </button>
+                <button type="button" data-jump="10" aria-label="Forward 10 seconds" disabled>+10s</button>
+                <button type="button" data-jump="30" aria-label="Forward 30 seconds" disabled>+30s</button>
+                <button type="button" data-jump="300" aria-label="Forward 5 minutes" disabled>+5m</button>
+                <button id="timeline-toggle" type="button" aria-expanded="false" aria-controls="timeline" disabled>Show timeline</button>
+              </div>
+              <div class="player-settings">
+                <button id="volume-down" type="button" aria-label="Volume down" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/></svg></button>
+                <button id="sound" type="button" aria-label="Mute" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="m3 3 18 18"/></svg></button>
+                <button id="volume-up" type="button" aria-label="Volume up" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></svg></button>
+                <select id="quality" aria-label="Resolution" disabled>
+                  <option value="auto">Auto</option>
+                  <option value="youtube">YouTube settings (shows timeline)</option>
+                </select>
+                <button id="fullscreen" type="button" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+              </div>
+            </div>
+            <div class="timeline" id="timeline" hidden>
+              <input id="seek" type="range" min="0" max="0" value="0" step="1" aria-label="Playback position">
+              <span id="playback-time" aria-hidden="true"></span>
             </div>
             <p id="playback-status" role="status" hidden></p>
             <button id="native-controls" type="button" hidden>Use YouTube controls</button>

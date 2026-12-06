@@ -1,4 +1,4 @@
-import { loadReplay } from "./player.js?v=2";
+import { loadReplay } from "./player.js?v=3";
 
 const stages = {
   "stage-1": swissRounds(["24 Nov", "24 Nov", "25 Nov", "26 Nov", "27 Nov"]),

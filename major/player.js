@@ -2,25 +2,35 @@ const viewer = document.querySelector("#viewer");
 const screen = document.querySelector("#screen");
 const playback = document.querySelector("#playback");
 const playPause = document.querySelector("#play-pause");
-const rewind = document.querySelector("#rewind");
-const forward = document.querySelector("#forward");
+const jumps = [...document.querySelectorAll("[data-jump]")];
+const timelineToggle = document.querySelector("#timeline-toggle");
+const timeline = document.querySelector("#timeline");
+const seek = document.querySelector("#seek");
+const playbackTime = document.querySelector("#playback-time");
+const quality = document.querySelector("#quality");
 const sound = document.querySelector("#sound");
+const volumeDown = document.querySelector("#volume-down");
+const volumeUp = document.querySelector("#volume-up");
 const fullscreen = document.querySelector("#fullscreen");
 const status = document.querySelector("#playback-status");
 const nativeControls = document.querySelector("#native-controls");
 const openYouTube = document.querySelector("#open-youtube");
 let apiPromise;
 let current;
+let scrubbing = false;
 
-export function loadReplay(video, label, start = 0) {
+export function loadReplay(video, label, start = 0, { simple = true, autoplay = true, volume, muted } = {}) {
   disposePlayer();
-  const frame = makeFrame(video, label, { simple: true, start });
-  const replay = { video, label, start };
+  const frame = makeFrame(video, label, { simple, start, autoplay });
+  const replay = { video, label, start, volume, muted };
   current = replay;
   playback.hidden = false;
-  playPause.disabled = sound.disabled = rewind.disabled = forward.disabled = true;
-  playPause.textContent = "Play";
-  sound.textContent = "Mute";
+  quality.value = simple ? "auto" : "youtube";
+  setControlsDisabled();
+  setTimeline(false);
+  setPlayIcon(false);
+  sound.setAttribute("aria-pressed", "false");
+  sound.setAttribute("aria-label", "Mute");
   setStatus("Loading playback controls…");
   screen.replaceChildren(frame);
 
@@ -39,20 +49,18 @@ export function loadReplay(video, label, start = 0) {
   }).catch(() => showControlsUnavailable(replay));
 }
 
-function makeFrame(video, label, { simple, start = 0 }) {
+function makeFrame(video, label, { simple, start = 0, autoplay = true }) {
   const frame = document.createElement("iframe");
   const bounds = screen.getBoundingClientRect();
   const visibleHeight = Math.min(innerHeight, bounds.bottom) - Math.max(0, bounds.top);
   const params = new URLSearchParams({
-    autoplay: visibleHeight >= bounds.height / 2 ? "1" : "0",
+    autoplay: autoplay && visibleHeight >= bounds.height / 2 ? "1" : "0",
     playsinline: "1",
     rel: "0",
-    controls: simple ? "0" : "1"
+    controls: simple ? "0" : "1",
+    enablejsapi: "1",
+    origin: location.origin
   });
-  if (simple) {
-    params.set("enablejsapi", "1");
-    params.set("origin", location.origin);
-  }
   if (start > 0) params.set("start", Math.floor(start));
   frame.src = "https://www.youtube-nocookie.com/embed/" + video + "?" + params;
   frame.title = label + " replay";
@@ -101,7 +109,10 @@ function playerReady(replay) {
   if (replay !== current) return;
   window.clearTimeout(replay.timeout);
   replay.ready = true;
-  playPause.disabled = sound.disabled = false;
+  playPause.disabled = sound.disabled = quality.disabled = false;
+  if (Number.isFinite(replay.volume)) replay.player.setVolume(replay.volume);
+  if (replay.muted) replay.player.mute();
+  if (replay.muted === false) replay.player.unMute();
   setStatus("");
   updateControls(replay.player);
   replay.interval = window.setInterval(() => updateControls(replay.player), 500);
@@ -112,7 +123,8 @@ function playbackError(replay) {
   window.clearTimeout(replay.timeout);
   window.clearInterval(replay.interval);
   replay.ready = false;
-  playPause.disabled = sound.disabled = rewind.disabled = forward.disabled = true;
+  setControlsDisabled();
+  setTimeline(false);
   setStatus("YouTube couldn’t play this replay.");
   openYouTube.href = "https://www.youtube.com/watch?v=" + replay.video + "&t=" + replay.start;
   openYouTube.hidden = false;
@@ -137,10 +149,68 @@ function isPlaying(player) {
 }
 
 function updateControls(player) {
-  playPause.textContent = isPlaying(player) ? "Pause" : "Play";
-  sound.textContent = player.isMuted() ? "Unmute" : "Mute";
-  rewind.disabled = forward.disabled = !(player.getDuration() > 0);
+  setPlayIcon(isPlaying(player));
+  const muted = player.isMuted();
+  const volume = player.getVolume();
+  sound.setAttribute("aria-label", muted ? "Unmute" : "Mute");
+  sound.setAttribute("aria-pressed", String(muted));
+  volumeDown.disabled = volume <= 0;
+  volumeUp.disabled = volume >= 100 && !muted;
+  const duration = Math.floor(player.getDuration()) || 0;
+  timelineToggle.disabled = duration === 0;
+  for (const button of jumps) button.disabled = duration === 0;
+  if (!timeline.hidden && !scrubbing) {
+    seek.max = String(duration);
+    seek.value = String(Math.floor(player.getCurrentTime()) || 0);
+    updatePlaybackTime();
+  }
 }
+
+function setControlsDisabled() {
+  for (const control of [playPause, sound, volumeDown, volumeUp, quality, timelineToggle, ...jumps]) {
+    control.disabled = true;
+  }
+}
+
+function setPlayIcon(playing) {
+  playPause.classList.toggle("is-playing", playing);
+  playPause.setAttribute("aria-label", playing ? "Pause" : "Play");
+}
+
+function setTimeline(visible) {
+  timeline.hidden = !visible;
+  timelineToggle.setAttribute("aria-expanded", String(visible));
+  timelineToggle.textContent = visible ? "Hide timeline" : "Show timeline";
+  scrubbing = false;
+}
+
+function formatTime(seconds) {
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor(seconds / 60) % 60;
+  const remainder = String(seconds % 60).padStart(2, "0");
+  return hours ? hours + ":" + String(minutes).padStart(2, "0") + ":" + remainder : minutes + ":" + remainder;
+}
+
+function updatePlaybackTime() {
+  const text = formatTime(Number(seek.value)) + " / " + formatTime(Number(seek.max));
+  playbackTime.textContent = text;
+  seek.setAttribute("aria-valuetext", text);
+}
+
+timelineToggle.addEventListener("click", () => {
+  setTimeline(timeline.hidden);
+  updateControls(current.player);
+});
+seek.addEventListener("input", () => {
+  scrubbing = true;
+  updatePlaybackTime();
+});
+seek.addEventListener("change", () => {
+  if (current?.ready && !timeline.hidden) current.player.seekTo(Number(seek.value), true);
+  scrubbing = false;
+});
+seek.addEventListener("blur", () => { scrubbing = false; });
+seek.addEventListener("pointercancel", () => { scrubbing = false; });
 
 playPause.addEventListener("click", () => {
   const player = current.player;
@@ -160,8 +230,28 @@ function jump(seconds) {
   player.seekTo(target, true);
 }
 
-rewind.addEventListener("click", () => jump(-30));
-forward.addEventListener("click", () => jump(30));
+for (const button of jumps) button.addEventListener("click", () => jump(Number(button.dataset.jump)));
+
+function adjustVolume(step) {
+  const player = current.player;
+  player.setVolume(Math.max(0, Math.min(100, player.getVolume() + step)));
+  if (step > 0 && player.isMuted()) player.unMute();
+  updateControls(player);
+}
+
+volumeDown.addEventListener("click", () => adjustVolume(-10));
+volumeUp.addEventListener("click", () => adjustVolume(10));
+
+quality.addEventListener("change", () => {
+  const { video, label, player, start } = current;
+  const position = player.getDuration() > 0 ? player.getCurrentTime() : start;
+  loadReplay(video, label, position, {
+    simple: quality.value === "auto",
+    autoplay: isPlaying(player),
+    volume: player.getVolume(),
+    muted: player.isMuted()
+  });
+});
 
 fullscreen.hidden = !document.fullscreenEnabled;
 fullscreen.addEventListener("click", async () => {
@@ -173,7 +263,7 @@ fullscreen.addEventListener("click", async () => {
   }
 });
 document.addEventListener("fullscreenchange", () => {
-  fullscreen.textContent = document.fullscreenElement === viewer ? "Exit full screen" : "Full screen";
+  fullscreen.setAttribute("aria-label", document.fullscreenElement === viewer ? "Exit full screen" : "Full screen");
 });
 
 nativeControls.addEventListener("click", () => {
