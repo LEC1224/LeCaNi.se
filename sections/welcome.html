@@ -1,3 +1,14 @@
+<?php
+require_once __DIR__ . '/../includes/content.php';
+
+$resourcePackDownload = '#section-download';
+foreach (lecani_content()['downloads']['textures'] ?? [] as $texture) {
+    if (($texture['id'] ?? '') === 'lecanis-resource-pack' && lecani_enabled($texture)) {
+        $resourcePackDownload = lecani_latest_texture_version($texture)['file'] ?? $resourcePackDownload;
+        break;
+    }
+}
+?>
 <section class="content-section" id="section-welcome">
   <div class="content-container">
     <h1 style="margin-bottom: 0px;">Välkommen till</h1>
@@ -15,7 +26,7 @@
       <a href="https://discord.gg/NxdY6Gk" class="quick-link-btn" target="_blank">Discord</a>
       <a href="http://mc.lecani.se:8123" class="quick-link-btn" target="_blank">BlueMap</a>
       <a href="https://chatgpt.com/g/g-8SB9r41G1-lecanigpt" class="quick-link-btn" target="_blank">LeCaNiGPT</a>
-      <a href="dl/LeCaNi_Resource_Pack-1.21.10.zip" class="quick-link-btn">Texturpaket</a>
+      <a href="<?= e((string) $resourcePackDownload) ?>" class="quick-link-btn">Texturpaket</a>
     </div>
   </div>
 

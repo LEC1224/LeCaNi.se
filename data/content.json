@@ -741,6 +741,12 @@
                 "image": "img/download/st.jpg",
                 "versions": [
                     {
+                        "label": "26.3",
+                        "file": "dl/LeCaNi_Resource_Pack-26.3.zip",
+                        "sha1": "0ef60ca9cbd0a05d1382efa17b70b4b70cb62b96",
+                        "enabled": true
+                    },
+                    {
                         "label": "1.21.11",
                         "file": "dl/lecanis-resource-pack-lecani_resource_pack-1-21.zip",
                         "sha1": "98c70a28073aa72c82ae60712d9bf503d36f3117",
