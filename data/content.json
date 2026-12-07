@@ -776,15 +776,21 @@
             },
             {
                 "id": "lecani-julpaket-2025",
-                "title": "LeCaNi - Julpaket 2025",
+                "title": "LeCaNi - Julpaket 2026",
                 "image": "img/download/ct.jpg",
                 "description": "LeCaNi's texturpaket med allt gräs och löv snötäckt, alla kistor mysiga paket och massor av mer juliga krimskrams!",
                 "enabled": true,
                 "versions": [
                     {
-                        "label": "1.21.10",
+                        "label": "26.3",
+                        "file": "dl/LeCaNi_Christmas_Pack-2026-26.3.zip",
+                        "sha1": "9ffb87a35930d3ae651858121415175922abe04f",
+                        "enabled": true
+                    },
+                    {
+                        "label": "2025 / 1.21.10",
                         "file": "dl/LeCaNi_Christmas_Pack-2025.zip",
-                        "sha1": "",
+                        "sha1": "0276ed7f3d672e4c54f54bd820812859032a1bd2",
                         "enabled": true
                     },
                     {
