@@ -813,13 +813,19 @@
                 "image": "img/download/hd.jpg",
                 "versions": [
                     {
-                        "label": "Gammalt som fan!",
+                        "label": "26.3",
+                        "file": "dl/LeCaNi-HD-26.3.zip",
+                        "sha1": "5e9746f0f33414430f24eb1e6a17358ec24941f2",
+                        "enabled": true
+                    },
+                    {
+                        "label": "Äldre",
                         "file": "dl/LeCaNi-HD.zip",
                         "sha1": "019fd8d1be45b8189135cd85851dba4d4e04fc7d",
                         "enabled": true
                     }
                 ],
-                "description": "En LeCaNi-anpassad version av Faithful. 32x32 (Använd inte om din dator har under 4GB RAM)",
+                "description": "Faithful 64x med LeCaNis egna verktyg, rustningar och andra föremål.",
                 "enabled": true
             },
             {
