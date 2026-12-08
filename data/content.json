@@ -847,11 +847,17 @@
                 "id": "lecani-nostalgia",
                 "title": "LeCaNi - Nostalgia",
                 "image": "img/download/hd.jpg",
-                "description": "En gammal version av LeCaNis Texturepack för dig som vill känna den gamla LeCaNiandan som ligger och puttrar under dagens modernare block.",
+                "description": "LeCaNis klassiska block, föremål och gränssnitt, anpassade för Minecraft Java 26.3.",
                 "enabled": true,
                 "versions": [
                     {
-                        "label": "Gammalt som fan!",
+                        "label": "26.3",
+                        "file": "dl/LeCaNi-Nostalgia-26.3.zip",
+                        "sha1": "b232909b311647260d94ca463b2ca67fadfc26fe",
+                        "enabled": true
+                    },
+                    {
+                        "label": "Äldre",
                         "file": "dl/LeCaNi-Nostalgia.zip",
                         "sha1": "8c334c6d64ebc343392b76c375caac367572bebb",
                         "enabled": true
