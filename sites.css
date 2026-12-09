@@ -515,3 +515,7 @@ footer a {
     transition-duration: 0.01ms !important;
   }
 }
+
+.site-card--partikarta .site-card__preview {
+  object-position: left top;
+}
