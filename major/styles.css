@@ -209,27 +209,16 @@ h1 {
 
 .reveal-controls, .viewer:fullscreen.controls-hidden .playback { display: none; }
 
+.viewer:fullscreen.controls-hidden .screen { cursor: none; }
+
+/* The cross-origin frame cannot pass pointer movement up to the viewer. */
+.viewer:fullscreen.controls-hidden .screen iframe { pointer-events: none; }
+
+/* Keep the keyboard and screen reader shortcut out of the video layout. */
 .viewer:fullscreen.controls-hidden .reveal-controls {
-  display: grid;
-  place-items: center;
-  min-height: 0.5rem;
-  padding: 0;
-  border: 0;
-  background: #090b10;
-  color: var(--muted);
-}
-
-.reveal-controls:focus-visible { outline-offset: -2px; }
-
-@media (hover: none) {
-  .viewer:fullscreen.controls-hidden .reveal-controls { min-height: 1.75rem; }
-  .reveal-controls::after {
-    content: "";
-    width: 1.8rem;
-    height: 2px;
-    border-radius: 1px;
-    background: currentColor;
-  }
+  display: block;
+  position: absolute;
+  clip-path: inset(50%);
 }
 
 .player-empty {

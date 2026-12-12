@@ -297,7 +297,8 @@ function canHideControls() {
 
 function scheduleControlsHide() {
   window.clearTimeout(controlsHideTimer);
-  if (!canHideControls() || viewer.classList.contains("controls-hidden")) return;
+  if (document.fullscreenElement !== viewer || viewer.classList.contains("controls-hidden")) return;
+  // Touch focus can arrive while a button is still :active. Check once idle.
   controlsHideTimer = window.setTimeout(() => {
     if (canHideControls()) viewer.classList.add("controls-hidden");
   }, 2500);
@@ -308,19 +309,22 @@ function showPlaybackControls() {
   scheduleControlsHide();
 }
 
-// Keep the reveal target outside the iframe so it can receive pointer events.
-revealControls.addEventListener("pointermove", event => {
-  if (event.pointerType === "mouse") showPlaybackControls();
+screen.addEventListener("pointermove", event => {
+  if (event.pointerType !== "touch" && viewer.classList.contains("controls-hidden")) showPlaybackControls();
 });
-revealControls.addEventListener("click", event => {
-  showPlaybackControls();
-  if (event.detail === 0) playPause.focus();
-});
-for (const event of ["pointermove", "pointerdown", "pointerup", "focusin", "focusout"]) {
+// Wait for the tap to finish before bringing buttons under the pointer.
+screen.addEventListener("click", showPlaybackControls);
+for (const event of ["focus", "click"]) {
+  revealControls.addEventListener(event, () => {
+    showPlaybackControls();
+    playPause.focus();
+  });
+}
+for (const event of ["pointermove", "pointerdown", "pointerup", "pointercancel", "focusin", "focusout"]) {
   playback.addEventListener(event, scheduleControlsHide);
 }
 document.addEventListener("keydown", () => {
-  if (document.fullscreenElement === viewer && document.activeElement !== revealControls) showPlaybackControls();
+  if (document.fullscreenElement === viewer) showPlaybackControls();
 });
 
 fullscreen.hidden = !document.fullscreenEnabled;
